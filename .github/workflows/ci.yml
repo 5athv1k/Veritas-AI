@@ -21,6 +21,9 @@ jobs:
 
   nextjs-build-and-typecheck:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,8 +32,10 @@ jobs:
           cache: 'npm'
           cache-dependency-path: web/package-lock.json
       - name: Install frontend dependencies
-        run: npm --prefix web ci
+        run: npm ci
       - name: TypeScript typecheck
-        run: npx --prefix web tsc --noEmit
+        run: |
+          npm exec -- next typegen
+          npm exec -- tsc --noEmit
       - name: Production build
-        run: npm --prefix web run build
+        run: npm run build

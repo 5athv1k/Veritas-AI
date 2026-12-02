@@ -27,3 +27,6 @@ dev = ["pytest>=8.0.0"]
 
 [tool.setuptools.packages.find]
 include = ["ml_engine*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
